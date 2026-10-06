@@ -67,7 +67,7 @@ namespace Tosox.BlackExfilRevision
         internal const string ModName = "Black Exfil Revision";
         internal const string ModVersion = "1.1.0";
         internal const string ModAuthor = "Tosox";
-        internal const string ModSource = "https://github.com/Tosox/SPT-BlackExfilRevision";
+        internal const string ModSource = "https://gitlab.com/Tosox/SPT-BlackExfilRevision";
 
         public string ModGuid { get; init; } = "de.tosox.blackexfilrevision";
         public string Name { get; init; } = ModName;
