@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using System.Runtime.InteropServices;
-using Tosox.BlackExfilRevision;
+using Tosox.BlackExfilRevision.Server;
 
 [assembly: AssemblyTitle(ModMetadata.ModName)]
 [assembly: AssemblyCompany(ModMetadata.ModSource)]

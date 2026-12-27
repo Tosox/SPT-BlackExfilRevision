@@ -35,5 +35,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: SPT-BlackExfilRevision
-        path: bin/${{ env.BUILD_CONFIGURATION }}/*
+        path: BlackExfilRevision.Server/bin/${{ env.BUILD_CONFIGURATION }}/*
         retention-days: 1

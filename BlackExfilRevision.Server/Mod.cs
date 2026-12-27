@@ -5,7 +5,7 @@ using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 
-namespace Tosox.BlackExfilRevision
+namespace Tosox.BlackExfilRevision.Server
 {
     [Injectable(TypePriority = OnLoadOrder.PostLoad + 1)]
     public class BlackExfilRevision(
