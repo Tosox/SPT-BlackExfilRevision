@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>embedded</DebugType>
+    <RootNamespace>Tosox.BlackExfilRevision.Server</RootNamespace>
+    <AssemblyName>Tosox.BlackExfilRevision.Server</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
+    <RestoreAdditionalProjectSources>https://nuget.sp-tushonka.com/v3/index.json</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -7,33 +7,30 @@ on:
     branches: [ "master" ]
   workflow_call:
 
-env:
-  BUILD_CONFIGURATION: Release
-
 permissions:
   contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
     steps:
     - name: Checkout Repository
-      uses: actions/checkout@v6
-      
+      uses: actions/checkout@v7
+
     - name: Setup .NET
-      uses: actions/setup-dotnet@v5
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10.0
-        
-    - name: Restore NuGet packages
-      run: dotnet restore
+        dotnet-version: 10.x
 
     - name: Build Solution
-      run: dotnet build --configuration ${{ env.BUILD_CONFIGURATION }} --no-restore
+      run: dotnet build -c Release
 
     - name: Archive Build Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        name: SPT-BlackExfilRevision
-        path: bin/${{ env.BUILD_CONFIGURATION }}/*
+        name: dist
+        path: dist/
+        if-no-files-found: error
         retention-days: 1

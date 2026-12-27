@@ -5,7 +5,7 @@ using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 
-namespace Tosox.BlackExfilRevision
+namespace Tosox.BlackExfilRevision.Server
 {
     [Injectable(TypePriority = OnLoadOrder.PostLoad + 1)]
     public class BlackExfilRevision(
@@ -18,16 +18,16 @@ namespace Tosox.BlackExfilRevision
 
         public Task OnLoadAsync(CancellationToken cancellationToken)
         {
-            if (!templateTable.Items.TryGetValue(ItemTpl.HEADWEAR_TEAM_WENDY_EXFIL_BALLISTIC_HELMET_BLACK, out var blackExfil))
+            if (!templateTable.Items.TryGetValue(ItemTpl.HELMET_TEAM_WENDY_EXFIL_BALLISTIC_HELMET_BLACK, out var blackExfil))
             {
-                logger.Warning($"[{ModMetadata.ModName}] Couldn't find the Black Exfil in the database");
+                logger.Warning($"[{ModInfo.Name}] Couldn't find the Black Exfil in the database");
                 return Task.CompletedTask;
             }
 
             var props = blackExfil.Properties;
-            if (props?.Slots == null || props.Slots.Count() < InsertIndex)
+            if (props.Slots == null || props.Slots.Count() < InsertIndex)
             {
-                logger.Warning($"[{ModMetadata.ModName}] Black Exfil has invalid properties");
+                logger.Warning($"[{ModInfo.Name}] Black Exfil has invalid properties");
                 return Task.CompletedTask;
             }
 
@@ -37,7 +37,7 @@ namespace Tosox.BlackExfilRevision
                 Id = "68f3c82a5b5826ab01018fba",
                 MergeSlotWithChildren = false,
                 Name = "mod_equipment_001",
-                Parent = ItemTpl.HEADWEAR_TEAM_WENDY_EXFIL_BALLISTIC_HELMET_BLACK,
+                Parent = ItemTpl.HELMET_TEAM_WENDY_EXFIL_BALLISTIC_HELMET_BLACK,
                 Properties = new()
                 {
                     Filters =
@@ -45,8 +45,8 @@ namespace Tosox.BlackExfilRevision
                         new()
                         {
                             Filter = [
-                                ItemTpl.ARMOREDEQUIPMENT_TEAM_WENDY_EXFIL_BALLISTIC_FACE_SHIELD_BLACK,
-                                ItemTpl.ARMOREDEQUIPMENT_TEAM_WENDY_EXFIL_BALLISTIC_FACE_SHIELD_COYOTE_BROWN
+                                ItemTpl.FACESHIELDS_TEAM_WENDY_EXFIL_BALLISTIC_FACE_SHIELD_BLACK,
+                                ItemTpl.FACESHIELDS_TEAM_WENDY_EXFIL_BALLISTIC_FACE_SHIELD_COYOTE_BROWN
                             ],
                             Shift = 0,
                         },
@@ -57,28 +57,23 @@ namespace Tosox.BlackExfilRevision
             });
             props.Slots = slots;
 
-            logger.Info($"[{ModMetadata.ModName}] Black Exfil can now attach face shields");
+            logger.Info($"[{ModInfo.Name}] Black Exfil can now attach face shields");
             return Task.CompletedTask;
         }
     }
 
     public record ModMetadata : IModMetadata
     {
-        internal const string ModName = "Black Exfil Revision";
-        internal const string ModVersion = "1.1.0";
-        internal const string ModAuthor = "Tosox";
-        internal const string ModSource = "https://github.com/Tosox/SPT-BlackExfilRevision";
-
-        public string ModGuid { get; init; } = "de.tosox.blackexfilrevision";
-        public string Name { get; init; } = ModName;
-        public string Author { get; init; } = ModAuthor;
+        public string ModGuid { get; init; } = ModInfo.ModGuid;
+        public string Name { get; init; } = ModInfo.Name;
+        public string Author { get; init; } = ModInfo.Author;
         public List<string>? Contributors { get; init; }
-        public SemanticVersioning.Version Version { get; init; } = new(ModVersion);
-        public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.0");
+        public SemanticVersioning.Version Version { get; init; } = new(ModInfo.Version);
+        public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
         public bool HasPrepatcher { get; init; }
         public List<string>? Incompatibilities { get; init; }
         public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; }
-        public string? Url { get; init; } = ModSource;
+        public string? Url { get; init; } = ModInfo.Url;
         public string License { get; init; } = "MIT";
     }
 }
